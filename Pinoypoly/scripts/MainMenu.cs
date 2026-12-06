@@ -2,7 +2,7 @@ using Godot;
 
 public partial class MainMenu : Control
 {
-	[Export] private string _gameScenePath = "res://scenes/Game.tscn";
+	[Export] private string _gameScenePath = "res://scenes/Lobby.tscn";
 
 	public void OnStartPressed()
 	{

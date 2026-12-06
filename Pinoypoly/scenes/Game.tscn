@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://c4y3k7hwiewfx" path="res://scripts/PauseMenu.cs" id="5_s0nni"]
 [ext_resource type="Texture2D" uid="uid://cgruc7ci3lgiy" path="res://assets/tokens/croc_token.png" id="6_aug50"]
 [ext_resource type="Script" uid="uid://cnepsicrttw26" path="res://scripts/PlayerToken.cs" id="7_kiw3p"]
+[ext_resource type="Script" uid="uid://lftfes6bjkh" path="res://scripts/TurnManager.cs" id="8_400sg"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_s0nni"]
 friction = 0.3
@@ -254,11 +255,44 @@ position = Vector2(845, 476)
 [node name="Tile 39" type="Marker2D" parent="BoardTiles" unique_id=1953484166]
 position = Vector2(845, 527)
 
-[node name="PlayerToken" type="Node2D" parent="." unique_id=1571693752]
+[node name="PlayerToken0" type="Node2D" parent="." unique_id=1571693752]
 position = Vector2(845, 596)
 script = ExtResource("7_kiw3p")
 
-[node name="Sprite2D" type="Sprite2D" parent="PlayerToken" unique_id=758288787]
+[node name="Sprite2D" type="Sprite2D" parent="PlayerToken0" unique_id=758288787]
 z_index = 2
 scale = Vector2(0.075, 0.075)
 texture = ExtResource("6_aug50")
+
+[node name="PlayerToken1" type="Node2D" parent="." unique_id=397637350]
+position = Vector2(845, 596)
+script = ExtResource("7_kiw3p")
+
+[node name="Sprite2D" type="Sprite2D" parent="PlayerToken1" unique_id=1446944216]
+modulate = Color(1, 0, 0, 1)
+z_index = 2
+scale = Vector2(0.075, 0.075)
+texture = ExtResource("6_aug50")
+
+[node name="PlayerToken2" type="Node2D" parent="." unique_id=287001549]
+position = Vector2(845, 596)
+script = ExtResource("7_kiw3p")
+
+[node name="Sprite2D" type="Sprite2D" parent="PlayerToken2" unique_id=284490515]
+z_index = 2
+scale = Vector2(0.075, 0.075)
+texture = ExtResource("6_aug50")
+
+[node name="PlayerToken3" type="Node2D" parent="." unique_id=820888193]
+modulate = Color(0.34901962, 1, 1, 1)
+position = Vector2(845, 596)
+script = ExtResource("7_kiw3p")
+
+[node name="Sprite2D" type="Sprite2D" parent="PlayerToken3" unique_id=672777982]
+modulate = Color(1, 1, 0.4117647, 1)
+z_index = 2
+scale = Vector2(0.075, 0.075)
+texture = ExtResource("6_aug50")
+
+[node name="TurnManager" type="Node" parent="." unique_id=683550888]
+script = ExtResource("8_400sg")
