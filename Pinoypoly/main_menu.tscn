@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://yad3bgb7ri5i"]
+
+[ext_resource type="Texture2D" uid="uid://bn8bre6b77b81" path="res://assets/background.png" id="1_7vrkn"]
+[ext_resource type="Script" uid="uid://bronuu04bb74p" path="res://scripts/MainMenu.cs" id="1_fu7sn"]
+[ext_resource type="Texture2D" uid="uid://da4cggh8dc400" path="res://assets/start_button.png" id="2_fu7sn"]
+[ext_resource type="Texture2D" uid="uid://c4slb4d201k3h" path="res://assets/quit_button.png" id="4_jix8l"]
+[ext_resource type="AudioStream" uid="uid://cu5g2pwgqweci" path="res://assets/music/bg_music.mp3" id="5_glbon"]
+
+[node name="MainMenu" type="Control" unique_id=29702185]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fu7sn")
+
+[node name="Background" type="TextureRect" parent="." unique_id=335544655]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.0
+offset_top = -1.0
+offset_right = 28.0
+offset_bottom = 393.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_7vrkn")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ButtonContainer" type="Control" parent="." unique_id=1271059591]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -297.0
+offset_top = -1192.0
+offset_right = 297.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="StartButton" type="TextureButton" parent="ButtonContainer" unique_id=1782172179]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 946.0
+offset_right = 307.0
+offset_bottom = 1246.0
+texture_normal = ExtResource("2_fu7sn")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="QuitButton" type="TextureButton" parent="ButtonContainer" unique_id=1464563947]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 0
+offset_left = 314.0
+offset_top = 949.0
+offset_right = 614.0
+offset_bottom = 1249.0
+texture_normal = ExtResource("4_jix8l")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BackgroundMusic" type="AudioStreamPlayer2D" parent="." unique_id=748488280]
+stream = ExtResource("5_glbon")
+autoplay = true
+parameters/looping = true
+
+[connection signal="pressed" from="ButtonContainer/StartButton" to="." method="OnStartPressed"]
+[connection signal="pressed" from="ButtonContainer/QuitButton" to="." method="OnQuitPressed"]

@@ -1,0 +1,264 @@
+[gd_scene format=3 uid="uid://vnr4gjhxf00b"]
+
+[ext_resource type="Texture2D" uid="uid://diqh2ygobsn57" path="res://assets/board.png" id="1_ibkli"]
+[ext_resource type="AudioStream" uid="uid://s3ix13bpnnwr" path="res://assets/music/board_music.mp3" id="2_qbsmt"]
+[ext_resource type="Script" uid="uid://dpmchuvrqc507" path="res://scripts/PhysicsDice.cs" id="3_78awf"]
+[ext_resource type="Texture2D" uid="uid://dns678hg0oro0" path="res://assets/dice_6_sides.png" id="3_cpr0p"]
+[ext_resource type="Script" uid="uid://c4y3k7hwiewfx" path="res://scripts/PauseMenu.cs" id="5_s0nni"]
+[ext_resource type="Texture2D" uid="uid://cgruc7ci3lgiy" path="res://assets/tokens/croc_token.png" id="6_aug50"]
+[ext_resource type="Script" uid="uid://cnepsicrttw26" path="res://scripts/PlayerToken.cs" id="7_kiw3p"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_s0nni"]
+friction = 0.3
+bounce = 0.5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u0ya7"]
+size = Vector2(80, 76.00001)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_u0ya7"]
+normal = Vector2(0.0018992785, -0.9999982)
+
+[node name="Game" type="Control" unique_id=1107576808]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Board" type="TextureRect" parent="." unique_id=1842835234]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_ibkli")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=46878727]
+stream = ExtResource("2_qbsmt")
+autoplay = true
+parameters/looping = true
+
+[node name="PhysicsDice" type="RigidBody2D" parent="." unique_id=546246302]
+z_index = 1
+position = Vector2(398, 512)
+input_pickable = true
+physics_material_override = SubResource("PhysicsMaterial_s0nni")
+gravity_scale = 0.0
+linear_damp = 2.0
+angular_damp = 2.0
+script = ExtResource("3_78awf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PhysicsDice" unique_id=1467677372]
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_u0ya7")
+
+[node name="DiceSprite" type="Sprite2D" parent="PhysicsDice" unique_id=916464161]
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("3_cpr0p")
+hframes = 7
+frame = 1
+
+[node name="ScreenWalls" type="StaticBody2D" parent="." unique_id=93551079]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScreenWalls" unique_id=69904269]
+position = Vector2(591, 648)
+scale = Vector2(11.359998, 1)
+shape = SubResource("WorldBoundaryShape2D_u0ya7")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="ScreenWalls" unique_id=1288496278]
+position = Vector2(249, 232.00002)
+rotation = 1.5695244
+scale = Vector2(11.359998, 1)
+shape = SubResource("WorldBoundaryShape2D_u0ya7")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="ScreenWalls" unique_id=1724499471]
+position = Vector2(894, 250.00003)
+rotation = 4.6886
+scale = Vector2(11.359998, 1)
+shape = SubResource("WorldBoundaryShape2D_u0ya7")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="ScreenWalls" unique_id=726635329]
+position = Vector2(592, 1.9073486e-06)
+rotation = 3.1450152
+scale = Vector2(11.359998, 1)
+shape = SubResource("WorldBoundaryShape2D_u0ya7")
+
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1377731708]
+process_mode = 3
+script = ExtResource("5_s0nni")
+
+[node name="Overlay" type="ColorRect" parent="PauseMenu" unique_id=22670936]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.003921569)
+
+[node name="MenuBox" type="VBoxContainer" parent="PauseMenu/Overlay" unique_id=88253298]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -21.0
+offset_right = 20.0
+offset_bottom = 19.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VolumeLabel" type="Label" parent="PauseMenu/Overlay/MenuBox" unique_id=1167084548]
+layout_mode = 2
+text = "Volume"
+
+[node name="VolumeSlider" type="HSlider" parent="PauseMenu/Overlay/MenuBox" unique_id=1328241778]
+layout_mode = 2
+max_value = 1.0
+step = 0.0
+value = 1.0
+
+[node name="QuitButton" type="Button" parent="PauseMenu/Overlay/MenuBox" unique_id=491943853]
+layout_mode = 2
+text = "Quit to Menu"
+
+[node name="BoardTiles" type="Node2D" parent="." unique_id=185528132]
+
+[node name="Tile 0" type="Marker2D" parent="BoardTiles" unique_id=1876116515]
+position = Vector2(845, 596)
+
+[node name="Tile 1" type="Marker2D" parent="BoardTiles" unique_id=525012334]
+position = Vector2(778, 596)
+
+[node name="Tile 2" type="Marker2D" parent="BoardTiles" unique_id=1091465779]
+position = Vector2(726, 596)
+
+[node name="Tile 3" type="Marker2D" parent="BoardTiles" unique_id=392325637]
+position = Vector2(677, 596)
+
+[node name="Tile 4" type="Marker2D" parent="BoardTiles" unique_id=2016992000]
+position = Vector2(627, 596)
+
+[node name="Tile 5" type="Marker2D" parent="BoardTiles" unique_id=1607042120]
+position = Vector2(577, 596)
+
+[node name="Tile 6" type="Marker2D" parent="BoardTiles" unique_id=131341770]
+position = Vector2(524, 596)
+
+[node name="Tile 7" type="Marker2D" parent="BoardTiles" unique_id=268855873]
+position = Vector2(476, 596)
+
+[node name="Tile 8" type="Marker2D" parent="BoardTiles" unique_id=1008886848]
+position = Vector2(421, 596)
+
+[node name="Tile 9" type="Marker2D" parent="BoardTiles" unique_id=1249848568]
+position = Vector2(373, 596)
+
+[node name="Tile 10" type="Marker2D" parent="BoardTiles" unique_id=865577591]
+position = Vector2(315, 585)
+
+[node name="Tile 11" type="Marker2D" parent="BoardTiles" unique_id=955441107]
+position = Vector2(291, 526)
+
+[node name="Tile 12" type="Marker2D" parent="BoardTiles" unique_id=768746582]
+position = Vector2(291, 476)
+
+[node name="Tile 13" type="Marker2D" parent="BoardTiles" unique_id=770638205]
+position = Vector2(291, 425)
+
+[node name="Tile 14" type="Marker2D" parent="BoardTiles" unique_id=1763307494]
+position = Vector2(291, 374)
+
+[node name="Tile 15" type="Marker2D" parent="BoardTiles" unique_id=1797881416]
+position = Vector2(291, 325)
+
+[node name="Tile 16" type="Marker2D" parent="BoardTiles" unique_id=1470860849]
+position = Vector2(291, 274)
+
+[node name="Tile 17" type="Marker2D" parent="BoardTiles" unique_id=1176723682]
+position = Vector2(291, 222)
+
+[node name="Tile 18" type="Marker2D" parent="BoardTiles" unique_id=809301157]
+position = Vector2(291, 172)
+
+[node name="Tile 19" type="Marker2D" parent="BoardTiles" unique_id=344112171]
+position = Vector2(291, 122)
+
+[node name="Tile 20" type="Marker2D" parent="BoardTiles" unique_id=1380893410]
+position = Vector2(302, 58)
+
+[node name="Tile 21" type="Marker2D" parent="BoardTiles" unique_id=1462939667]
+position = Vector2(373, 55)
+
+[node name="Tile 22" type="Marker2D" parent="BoardTiles" unique_id=617769086]
+position = Vector2(423, 55)
+
+[node name="Tile 23" type="Marker2D" parent="BoardTiles" unique_id=1111703417]
+position = Vector2(473, 55)
+
+[node name="Tile 24" type="Marker2D" parent="BoardTiles" unique_id=1515938773]
+position = Vector2(523, 55)
+
+[node name="Tile 25" type="Marker2D" parent="BoardTiles" unique_id=1273045979]
+position = Vector2(576, 55)
+
+[node name="Tile 26" type="Marker2D" parent="BoardTiles" unique_id=1473638157]
+position = Vector2(626, 55)
+
+[node name="Tile 27" type="Marker2D" parent="BoardTiles" unique_id=1989677479]
+position = Vector2(680, 55)
+
+[node name="Tile 28" type="Marker2D" parent="BoardTiles" unique_id=921838601]
+position = Vector2(726, 55)
+
+[node name="Tile 29" type="Marker2D" parent="BoardTiles" unique_id=303563112]
+position = Vector2(776, 55)
+
+[node name="Tile 30" type="Marker2D" parent="BoardTiles" unique_id=1858811383]
+position = Vector2(845, 55)
+
+[node name="Tile 31" type="Marker2D" parent="BoardTiles" unique_id=1976004996]
+position = Vector2(845, 119)
+
+[node name="Tile 32" type="Marker2D" parent="BoardTiles" unique_id=1520059171]
+position = Vector2(845, 173)
+
+[node name="Tile 33" type="Marker2D" parent="BoardTiles" unique_id=104011134]
+position = Vector2(845, 224)
+
+[node name="Tile 34" type="Marker2D" parent="BoardTiles" unique_id=1661755660]
+position = Vector2(845, 272)
+
+[node name="Tile 35" type="Marker2D" parent="BoardTiles" unique_id=1296532946]
+position = Vector2(845, 326)
+
+[node name="Tile 36" type="Marker2D" parent="BoardTiles" unique_id=184020702]
+position = Vector2(845, 374)
+
+[node name="Tile 37" type="Marker2D" parent="BoardTiles" unique_id=809121387]
+position = Vector2(845, 427)
+
+[node name="Tile 38" type="Marker2D" parent="BoardTiles" unique_id=1664771460]
+position = Vector2(845, 476)
+
+[node name="Tile 39" type="Marker2D" parent="BoardTiles" unique_id=1953484166]
+position = Vector2(845, 527)
+
+[node name="PlayerToken" type="Node2D" parent="." unique_id=1571693752]
+position = Vector2(845, 596)
+script = ExtResource("7_kiw3p")
+
+[node name="Sprite2D" type="Sprite2D" parent="PlayerToken" unique_id=758288787]
+z_index = 2
+scale = Vector2(0.075, 0.075)
+texture = ExtResource("6_aug50")

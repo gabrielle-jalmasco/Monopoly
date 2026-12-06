@@ -1,0 +1,18 @@
+# Godot 4+ specific ignores
+.godot/
+
+# Godot 3 / general cache
+.import/
+export.cfg
+export_presets.cfg
+
+# Mono / .NET build artifacts
+.mono/
+bin/
+obj/
+*.csproj.nuget.*
+
+# OS / Editor files
+.vs/
+.vscode/
+*.sln.DotSettings.user
