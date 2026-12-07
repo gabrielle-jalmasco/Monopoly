@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://cgruc7ci3lgiy" path="res://assets/tokens/croc_token.png" id="6_aug50"]
 [ext_resource type="Script" uid="uid://cnepsicrttw26" path="res://scripts/PlayerToken.cs" id="7_kiw3p"]
 [ext_resource type="Script" uid="uid://lftfes6bjkh" path="res://scripts/TurnManager.cs" id="8_400sg"]
+[ext_resource type="Texture2D" uid="uid://du525lya7lh7t" path="res://assets/right_side.png" id="9_g4kob"]
+[ext_resource type="Texture2D" uid="uid://b0wdlqdy8h6le" path="res://assets/left_side.png" id="10_qy1jj"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_s0nni"]
 friction = 0.3
@@ -296,3 +298,85 @@ texture = ExtResource("6_aug50")
 
 [node name="TurnManager" type="Node" parent="." unique_id=683550888]
 script = ExtResource("8_400sg")
+
+[node name="AuditLog" type="TextureRect" parent="." unique_id=332756265]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -252.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("9_g4kob")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="LogBox" type="RichTextLabel" parent="AuditLog" unique_id=1540018934]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 11.0
+offset_top = 63.0
+offset_right = -19.0
+offset_bottom = -19.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.10980392, 0.10980392, 0.10980392, 1)
+bbcode_enabled = true
+scroll_following = true
+
+[node name="PlayerPanel" type="TextureRect" parent="." unique_id=1072776106]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 252.0
+grow_vertical = 2
+texture = ExtResource("10_qy1jj")
+expand_mode = 1
+
+[node name="P0Label" type="RichTextLabel" parent="PlayerPanel" unique_id=778993684]
+layout_mode = 0
+offset_left = 69.0
+offset_top = 102.0
+offset_right = 229.0
+offset_bottom = 172.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+bbcode_enabled = true
+text = "Player 1 Cash: ₱1,500"
+
+[node name="P1Label" type="RichTextLabel" parent="PlayerPanel" unique_id=2106246187]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 262.0
+offset_right = 237.0
+offset_bottom = 332.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+bbcode_enabled = true
+text = "Player 1 Cash: ₱1,500"
+
+[node name="P2Label" type="RichTextLabel" parent="PlayerPanel" unique_id=1131708583]
+layout_mode = 0
+offset_left = 79.0
+offset_top = 409.0
+offset_right = 239.0
+offset_bottom = 479.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+bbcode_enabled = true
+text = "Player 1 Cash: ₱1,500"
+
+[node name="P3Label" type="RichTextLabel" parent="PlayerPanel" unique_id=1762607680]
+layout_mode = 0
+offset_left = 73.0
+offset_top = 562.0
+offset_right = 233.0
+offset_bottom = 632.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+bbcode_enabled = true
+text = "Player 1 Cash: ₱1,500"
