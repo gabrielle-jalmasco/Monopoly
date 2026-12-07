@@ -22,7 +22,12 @@ public partial class PlayerToken : Node2D
 
 		if (_tilePositions.Count > 0) GlobalPosition = _tilePositions[0];
 	}
-
+	public void TeleportTo(int tileIndex)
+	{
+		if (_tilePositions.Count == 0) return;
+		_currentTile = Mathf.Clamp(tileIndex, 0, _tilePositions.Count - 1);
+		GlobalPosition = _tilePositions[_currentTile];
+	}
 	public async void MoveSteps(int steps)
 	{
 		for (int i = 0; i < steps; i++)
