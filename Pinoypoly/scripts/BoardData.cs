@@ -8,7 +8,23 @@ public enum TileType
 	Jail,
 	FreeParking,
 	GoToJail,
-	Special // Chance / Community Chest
+	Chance,
+	CommunityChest
+}
+
+public enum PropertyGroup
+{
+	None,
+	Brown,
+	LightBlue,
+	Pink,
+	Orange,
+	Red,
+	Yellow,
+	Green,
+	DarkBlue,
+	Transport,
+	Utility
 }
 
 public class TileInfo
@@ -16,17 +32,43 @@ public class TileInfo
 	public int Index;
 	public string Name;
 	public TileType Type;
+	public PropertyGroup Group;
 	public int Price;
-	public int Rent;
-	public int OwnerId = -1; // -1 = unowned / bank
+	public int BaseRent;
+	public int Rent => BaseRent; // Shortcut getter
+	public int[] HouseRent; // [1 house, 2 houses, 3 houses, 4 houses]
+	public int HotelRent;
+	public int MortgageValue;
+	public int HouseCost;
+	public int HotelCost;
+	public int HouseCount = 0; // 0 = unbuilt, 1-4 = houses, 5 = hotel
+	public int OwnerId = -1;   // -1 = unowned / bank
 
-	public TileInfo(int index, string name, TileType type, int price = 0, int rent = 0)
+	public TileInfo(
+		int index, 
+		string name, 
+		TileType type, 
+		PropertyGroup group = PropertyGroup.None,
+		int price = 0, 
+		int baseRent = 0, 
+		int[] houseRent = null, 
+		int hotelRent = 0, 
+		int mortgage = 0, 
+		int houseCost = 0, 
+		int hotelCost = 0)
 	{
 		Index = index;
 		Name = name;
 		Type = type;
+		Group = group;
 		Price = price;
-		Rent = rent;
+		BaseRent = baseRent;
+		HouseRent = houseRent ?? new int[4];
+		HotelRent = hotelRent;
+		MortgageValue = mortgage;
+		HouseCost = houseCost;
+		HotelCost = hotelCost;
+		HouseCount = 0;
 		OwnerId = -1;
 	}
 }
@@ -44,53 +86,53 @@ public static class BoardData
 	{
 		Tiles = new List<TileInfo>
 		{
-			// === BOTTOM ROW (Right to Left: Tiles 0 to 10) ===
+			// === BOTTOM ROW (Tiles 0 to 10) ===
 			new(0,  "GO (Collect P200)",        TileType.Go),
-			new(1,  "Dapitan St",               TileType.Property, 60,  2),
-			new(2,  "Community Chest",          TileType.Special),
-			new(3,  "M. Dela Fuente",           TileType.Property, 60,  4),
-			new(4,  "Ghost Project (Tax)",      TileType.Tax,      200),
-			new(5,  "MRT 3",                    TileType.Property, 200, 25),
-			new(6,  "Maginhawa St",             TileType.Property, 100, 6),
-			new(7,  "Chance",                   TileType.Special),
-			new(8,  "Kapitolyo",                TileType.Property, 100, 6),
-			new(9,  "Session Road",             TileType.Property, 120, 8),
+			new(1,  "Dapitan Street",           TileType.Property, PropertyGroup.Brown,     60,  4,  new[]{20, 60, 180, 320},   450,  30,  50,  50),
+			new(2,  "Community Chest",          TileType.CommunityChest),
+			new(3,  "M. Dela Fuente Street",    TileType.Property, PropertyGroup.Brown,     60,  6,  new[]{30, 90, 270, 400},   550,  30,  50,  50),
+			new(4,  "Ghost Project (Tax)",      TileType.Tax,      PropertyGroup.None,      200),
+			new(5,  "MRT-3 Line",               TileType.Property, PropertyGroup.Transport, 200, 25, null,                      0,    100),
+			new(6,  "Maginhawa Street",         TileType.Property, PropertyGroup.LightBlue, 100, 8,  new[]{40, 100, 300, 450},  600,  50,  50,  50),
+			new(7,  "Chance",                   TileType.Chance),
+			new(8,  "Kapitolyo",                TileType.Property, PropertyGroup.LightBlue, 100, 8,  new[]{40, 100, 300, 450},  600,  50,  50,  50),
+			new(9,  "Session Road",             TileType.Property, PropertyGroup.LightBlue, 120, 10, new[]{50, 150, 450, 625},  750,  60,  50,  50),
 			new(10, "Kulungan / Jail",          TileType.Jail),
 
-			// === LEFT ROW (Bottom to Top: Tiles 11 to 20) ===
-			new(11, "Wagas",                    TileType.Property, 140, 10),
-			new(12, "Meralco",                  TileType.Property, 150, 10),
-			new(13, "Colon St",                 TileType.Property, 140, 10),
-			new(14, "Calle Crisologo",          TileType.Property, 160, 12),
-			new(15, "LRT 1",                    TileType.Property, 200, 25),
-			new(16, "Recto Avenue",             TileType.Property, 160, 14),
-			new(17, "Community Chest",          TileType.Special),
-			new(18, "Aurora Blvd",              TileType.Property, 180, 14),
-			new(19, "España Blvd",              TileType.Property, 200, 16),
+			// === LEFT ROW (Tiles 11 to 20) ===
+			new(11, "Wagas",                    TileType.Property, PropertyGroup.Pink,      140, 14, new[]{70, 200, 550, 750},  950,  70,  100, 100),
+			new(12, "Meralco",                  TileType.Property, PropertyGroup.Utility,   150, 0,  null,                      0,    75),
+			new(13, "Colon St",                 TileType.Property, PropertyGroup.Pink,      140, 14, new[]{70, 200, 550, 750},  950,  70,  100, 100),
+			new(14, "Calle Crisologo",          TileType.Property, PropertyGroup.Pink,      160, 16, new[]{80, 220, 600, 800},  1000, 80,  100, 100),
+			new(15, "LRT Line 1",               TileType.Property, PropertyGroup.Transport, 200, 25, null,                      0,    100),
+			new(16, "Recto Avenue",             TileType.Property, PropertyGroup.Orange,    160, 16, new[]{80, 220, 600, 800},  1000, 80,  100, 100),
+			new(17, "Community Chest",          TileType.CommunityChest),
+			new(18, "Aurora Boulevard",         TileType.Property, PropertyGroup.Orange,    180, 18, new[]{90, 250, 700, 875},  1050, 90,  100, 100),
+			new(19, "España Boulevard",         TileType.Property, PropertyGroup.Orange,    200, 20, new[]{100, 300, 750, 925}, 1100, 100, 100, 100),
 			new(20, "Rally / Free Parking",     TileType.FreeParking),
 
-			// === TOP ROW (Left to Right: Tiles 21 to 30) ===
-			new(21, "Tomas Morato",             TileType.Property, 220, 18),
-			new(22, "Chance",                   TileType.Special),
-			new(23, "Burgos Circle",            TileType.Property, 220, 18),
-			new(24, "Katipunan Ave",            TileType.Property, 240, 20),
-			new(25, "PNR",                      TileType.Property, 200, 25),
-			new(26, "Greenbelt",                TileType.Property, 260, 22),
-			new(27, "Bonifacio High St",        TileType.Property, 260, 22),
-			new(28, "Maynilad",                 TileType.Property, 150, 10),
-			new(29, "Alabang Town",             TileType.Property, 280, 24),
+			// === TOP ROW (Tiles 21 to 30) ===
+			new(21, "Tomas Morato",             TileType.Property, PropertyGroup.Red,       220, 20, new[]{100, 300, 750, 925}, 1100, 100, 150, 150),
+			new(22, "Chance",                   TileType.Chance),
+			new(23, "Burgos Circle",            TileType.Property, PropertyGroup.Red,       220, 22, new[]{110, 330, 800, 975}, 1150, 110, 150, 150),
+			new(24, "Katipunan Avenue",         TileType.Property, PropertyGroup.Red,       240, 24, new[]{120, 360, 850, 1025},1200, 120, 150, 150),
+			new(25, "PNR Railway",              TileType.Property, PropertyGroup.Transport, 200, 25, null,                      0,    100),
+			new(26, "Greenbelt",                TileType.Property, PropertyGroup.Yellow,    260, 26, new[]{130, 390, 900, 1100},1275, 130, 150, 150),
+			new(27, "Bonifacio High Street",    TileType.Property, PropertyGroup.Yellow,    260, 26, new[]{130, 390, 900, 1100},1275, 130, 150, 150),
+			new(28, "Maynilad",                 TileType.Property, PropertyGroup.Utility,   150, 0,  null,                      0,    75),
+			new(29, "Alabang Town Center",      TileType.Property, PropertyGroup.Yellow,    280, 28, new[]{150, 450, 1000, 1200},1400, 140, 150, 150),
 			new(30, "Go To Jail",               TileType.GoToJail),
 
-			// === RIGHT ROW (Top to Bottom: Tiles 31 to 39) ===
-			new(31, "Ortigas City",             TileType.Property, 280, 26),
-			new(32, "Rockwell City",            TileType.Property, 280, 26),
-			new(33, "Community Chest",          TileType.Special),
-			new(34, "Ayala Avenue",             TileType.Property, 300, 28),
-			new(35, "EDSA Bus",                 TileType.Property, 200, 25),
-			new(36, "Chance",                   TileType.Special),
-			new(37, "Forbes Park",              TileType.Property, 350, 35),
-			new(38, "Kick Back (Tax)",          TileType.Tax,      100),
-			new(39, "Dasmariñas Village",       TileType.Property, 400, 50)
+			// === RIGHT ROW (Tiles 31 to 39) ===
+			new(31, "Ortigas Center",           TileType.Property, PropertyGroup.Green,     280, 32, new[]{175, 500, 1100, 1300},1500, 160, 200, 200),
+			new(32, "Rockwell Center",          TileType.Property, PropertyGroup.Green,     280, 32, new[]{175, 500, 1100, 1300},1500, 160, 200, 200),
+			new(33, "Community Chest",          TileType.CommunityChest),
+			new(34, "Ayala Avenue",             TileType.Property, PropertyGroup.Green,     300, 30, new[]{150, 450, 1000, 1200},1400, 150, 200, 200),
+			new(35, "EDSA Bus Carousel",        TileType.Property, PropertyGroup.Transport, 200, 25, null,                      0,    100),
+			new(36, "Chance",                   TileType.Chance),
+			new(37, "Forbes Park",              TileType.Property, PropertyGroup.DarkBlue,  350, 35, new[]{175, 500, 1100, 1300},1500, 175, 200, 200),
+			new(38, "Kick Back (Tax)",          TileType.Tax,      PropertyGroup.None,      100),
+			new(39, "Dasmariñas Village",       TileType.Property, PropertyGroup.DarkBlue,  400, 50, new[]{200, 600, 1400, 1700},2000, 200, 200, 200)
 		};
 	}
 }

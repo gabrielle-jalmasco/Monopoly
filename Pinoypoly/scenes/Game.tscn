@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://lftfes6bjkh" path="res://scripts/TurnManager.cs" id="8_400sg"]
 [ext_resource type="Texture2D" uid="uid://du525lya7lh7t" path="res://assets/right_side.png" id="9_g4kob"]
 [ext_resource type="Texture2D" uid="uid://b0wdlqdy8h6le" path="res://assets/left_side.png" id="10_qy1jj"]
+[ext_resource type="Script" uid="uid://c1r73lrb1etik" path="res://scripts/PropertyHand.cs" id="11_3xj3m"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_s0nni"]
 friction = 0.3
@@ -20,6 +21,17 @@ size = Vector2(80, 76.00001)
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_u0ya7"]
 normal = Vector2(0.0018992785, -0.9999982)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2rd6h"]
+content_margin_left = 15.0
+content_margin_top = 10.0
+content_margin_right = 15.0
+content_margin_bottom = 10.0
+bg_color = Color(0.08635263, 0.08635263, 0.08635263, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mcffj"]
 
 [node name="Game" type="Control" unique_id=1107576808]
 layout_mode = 3
@@ -306,28 +318,44 @@ anchors_preset = 11
 anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -252.0
+offset_left = -251.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = 1.0
 grow_horizontal = 0
 grow_vertical = 2
 texture = ExtResource("9_g4kob")
 expand_mode = 1
-stretch_mode = 6
 
 [node name="LogBox" type="RichTextLabel" parent="AuditLog" unique_id=1540018934]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 11.0
-offset_top = 63.0
-offset_right = -19.0
-offset_bottom = -19.0
+offset_left = 15.0
+offset_top = 80.0
+offset_right = -13.0
+offset_bottom = -78.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_colors/default_color = Color(0.10980392, 0.10980392, 0.10980392, 1)
 bbcode_enabled = true
 scroll_following = true
+
+[node name="KabanText" type="RichTextLabel" parent="AuditLog" unique_id=277624888]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 580.0
+offset_right = 237.0
+offset_bottom = 635.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+bbcode_enabled = true
+text = "[center][b][color=#990000]🏛 KABAN NG BAYAN[/color][/b]
+[b]P100[/b][/center]"
+fit_content = true
+scroll_active = false
 
 [node name="PlayerPanel" type="TextureRect" parent="." unique_id=1072776106]
 layout_mode = 1
@@ -419,3 +447,70 @@ text = "BUY"
 custom_minimum_size = Vector2(70, 30)
 layout_mode = 2
 text = "PASS"
+
+[node name="PropertyHand" type="Control" parent="." unique_id=1456993769]
+anchors_preset = 0
+offset_left = 252.0
+offset_top = 648.0
+offset_right = 900.0
+offset_bottom = 876.0
+script = ExtResource("11_3xj3m")
+
+[node name="PanelContainer" type="PanelContainer" parent="PropertyHand" unique_id=982101404]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2rd6h")
+
+[node name="EmptyLabel" type="Label" parent="PropertyHand/PanelContainer" unique_id=139801031]
+layout_mode = 2
+size_flags_vertical = 1
+text = "You do not own any properties yet.
+Press [C] to close."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PropertyHand/PanelContainer" unique_id=1660187129]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_mcffj")
+vertical_scroll_mode = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PropertyHand/PanelContainer/ScrollContainer" unique_id=488344899]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="JailModal" type="PanelContainer" parent="." unique_id=1618988586]
+visible = false
+layout_mode = 0
+offset_left = 416.0
+offset_top = 244.0
+offset_right = 736.0
+offset_bottom = 404.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="JailModal" unique_id=1767566170]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="JailModal/VBoxContainer" unique_id=2083840144]
+layout_mode = 2
+text = "NAKULONG KA!"
+horizontal_alignment = 1
+
+[node name="DetailsLabel" type="Label" parent="JailModal/VBoxContainer" unique_id=1634480625]
+layout_mode = 2
+text = "Pay P50 bail or Roll a 6"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="JailModal/VBoxContainer" unique_id=609625828]
+layout_mode = 2
+
+[node name="JailPayBtn" type="Button" parent="JailModal/VBoxContainer/Buttons" unique_id=5864420]
+layout_mode = 2
+
+[node name="JailRollBtn" type="Button" parent="JailModal/VBoxContainer/Buttons" unique_id=1597994354]
+layout_mode = 2
