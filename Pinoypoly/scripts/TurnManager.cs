@@ -125,7 +125,7 @@ public partial class TurnManager : Node
 
 		UpdateAllSalnCards();
 		UpdateKabanBadge();
-		Log("[b][color=yellow]=== PINOY POLY STARTED ===[/color][/b]");
+		Log("[b][color=yellow]== PINOY POLY STARTED ==[/color]");
 		StartTurn();
 	}
 
@@ -172,7 +172,7 @@ public partial class TurnManager : Node
 		UpdateAllSalnCards();
 		if (player.IsInJail) { HandleJailTurn(player); return; }
 		if (player.IsAi) { _dice.CanRoll = false; GetTree().CreateTimer(1.0f).Timeout += () => _dice.AiRoll(); }
-		else { _dice.CanRoll = true; Log("[color=gray]Your turn! Fling dice or press Space.[/color]"); }
+		else { _dice.CanRoll = true; Log("[color=black]Your turn! Fling dice or press Space.[/color]"); }
 	}
 
 	private void HandleJailTurn(PlayerData player)
