@@ -514,3 +514,62 @@ layout_mode = 2
 
 [node name="JailRollBtn" type="Button" parent="JailModal/VBoxContainer/Buttons" unique_id=1597994354]
 layout_mode = 2
+
+[node name="CardModal" type="PanelContainer" parent="." unique_id=1590989248]
+visible = false
+custom_minimum_size = Vector2(320, 420)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 254.0
+offset_right = -255.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CardModal" unique_id=1849034105]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CardImage" type="TextureRect" parent="CardModal/VBoxContainer" unique_id=403389913]
+custom_minimum_size = Vector2(220, 220)
+layout_mode = 2
+size_flags_vertical = 3
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CardTitle" type="Label" parent="CardModal/VBoxContainer" unique_id=1077623430]
+layout_mode = 2
+text = "NAKULONG KA!"
+horizontal_alignment = 1
+
+[node name="CardDesc" type="Label" parent="CardModal/VBoxContainer" unique_id=443266692]
+layout_mode = 2
+text = "Pay P50 bail or Roll a 6"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="CardModal/VBoxContainer" unique_id=1148597788]
+layout_mode = 2
+
+[node name="CardOkBtn" type="Button" parent="CardModal/VBoxContainer/Buttons" unique_id=299883753]
+custom_minimum_size = Vector2(100, 42)
+layout_mode = 2
+text = "OK"
+
+[node name="ChanceDeckBtn" type="Button" parent="." unique_id=631768260]
+layout_mode = 0
+offset_left = 638.32684
+offset_top = 472.40582
+offset_right = 763.5523
+offset_bottom = 559.3941
+rotation = -0.8532009
+flat = true
+
+[node name="ChestDeckBtn" type="Button" parent="." unique_id=245868612]
+layout_mode = 0
+offset_left = 433.0
+offset_top = 99.0
+offset_right = 523.15356
+offset_bottom = 224.60114
+rotation = 0.7172464
+flat = true
