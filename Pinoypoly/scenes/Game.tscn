@@ -485,12 +485,11 @@ theme_override_constants/separation = 15
 alignment = 1
 
 [node name="JailModal" type="PanelContainer" parent="." unique_id=1618988586]
-visible = false
 layout_mode = 0
-offset_left = 416.0
-offset_top = 244.0
-offset_right = 736.0
-offset_bottom = 404.0
+offset_left = 396.0
+offset_top = 239.0
+offset_right = 756.0
+offset_bottom = 409.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="JailModal" unique_id=1767566170]
 layout_mode = 2
@@ -508,12 +507,18 @@ horizontal_alignment = 1
 
 [node name="Buttons" type="HBoxContainer" parent="JailModal/VBoxContainer" unique_id=609625828]
 layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
 
 [node name="JailPayBtn" type="Button" parent="JailModal/VBoxContainer/Buttons" unique_id=5864420]
+custom_minimum_size = Vector2(130, 34)
 layout_mode = 2
+text = "PAY P50 BAIL"
 
 [node name="JailRollBtn" type="Button" parent="JailModal/VBoxContainer/Buttons" unique_id=1597994354]
+custom_minimum_size = Vector2(130, 34)
 layout_mode = 2
+text = "ROLL"
 
 [node name="CardModal" type="PanelContainer" parent="." unique_id=1590989248]
 visible = false
